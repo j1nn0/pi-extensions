@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Pi startup auto-approval configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "autoApproveOnStart": { "type": "boolean", "default": false }
+  },
+  "required": ["autoApproveOnStart"]
+}

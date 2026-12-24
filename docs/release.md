@@ -6,6 +6,7 @@ The extensions are released independently from this monorepo. Each package has i
 | --- | --- | --- | --- | --- |
 | pi-input-lock | `@j1nn0/pi-input-lock` | `packages/pi-input-lock` | `release-pi-input-lock.yml` | `pi-input-lock-v<version>` |
 | pi-footer | `@j1nn0/pi-footer` | `packages/pi-footer` | `release-pi-footer.yml` | `pi-footer-v<version>` |
+| pi-auto-approve | `@j1nn0/pi-auto-approve` | `packages/pi-auto-approve` | `release-pi-auto-approve.yml` | `pi-auto-approve-v<version>` |
 | pi-exit | `@j1nn0/pi-exit` | `packages/pi-exit` | `release-pi-exit.yml` | `pi-exit-v<version>` |
 
 A release runs checks, uses `pnpm pack` to resolve workspace `catalog:` references in the packed manifest, then publishes that exact tarball to npm through GitHub Actions OIDC. The workflow verifies the registry package name, version, dist-tag, and integrity before creating the GitHub Release. The root monorepo is not an installable Pi extension; publish and install the individual npm packages.
@@ -22,7 +23,7 @@ Under the package's **Settings → Trusted Publisher → GitHub Actions**, use:
 | --- | --- |
 | Organization or user | `j1nn0` |
 | Repository | `pi-extensions` |
-| Workflow filename | `release-pi-input-lock.yml` for pi-input-lock; `release-pi-footer.yml` for pi-footer; `release-pi-exit.yml` for pi-exit |
+| Workflow filename | `release-pi-input-lock.yml` for pi-input-lock; `release-pi-footer.yml` for pi-footer; `release-pi-exit.yml` for pi-exit; `release-pi-auto-approve.yml` for pi-auto-approve |
 | Environment name | leave empty |
 | Allowed actions | enable `npm publish` |
 
@@ -81,6 +82,13 @@ Leave `latest` alone. Do not repoint it at the placeholder, which would make a t
    ```sh
    git tag pi-exit-v<version>
    git push origin pi-exit-v<version>
+   ```
+
+   Or, for pi-auto-approve:
+
+   ```sh
+   git tag pi-auto-approve-v<version>
+   git push origin pi-auto-approve-v<version>
    ```
 
    Replace `<version>` with the package's version, such as `0.2.1` or `0.2.1-beta.1`. Tags must use plain SemVer with an optional prerelease; build metadata is rejected because npm drops it.
