@@ -1,0 +1,61 @@
+{
+  "name": "@j1nn0/pi-auto-approve",
+  "version": "0.1.0-rc.0",
+  "description": "Opt-in startup auto-approval companion for @gotgenes/pi-permission-system.",
+  "keywords": [
+    "pi-package",
+    "pi-extension",
+    "pi-coding-agent",
+    "permissions",
+    "auto-approve"
+  ],
+  "license": "MIT",
+  "author": "j1nn0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/j1nn0/pi-extensions.git",
+    "directory": "packages/pi-auto-approve"
+  },
+  "bugs": {
+    "url": "https://github.com/j1nn0/pi-extensions/issues"
+  },
+  "homepage": "https://github.com/j1nn0/pi-extensions/tree/main/packages/pi-auto-approve#readme",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "type": "module",
+  "pi": {
+    "extensions": [
+      "./index.ts"
+    ]
+  },
+  "files": [
+    "index.ts",
+    "src/",
+    "README.md",
+    "README.ja.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "pi-auto-approve.schema.json"
+  ],
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": ">=1.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-ai": "catalog:",
+    "@earendil-works/pi-coding-agent": "catalog:",
+    "@earendil-works/pi-tui": "catalog:",
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  },
+  "scripts": {
+    "check": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "pack:check": "pnpm pack --pack-destination /tmp"
+  }
+}

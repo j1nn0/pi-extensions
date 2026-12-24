@@ -20,6 +20,7 @@ jobs:
           - pi-input-lock
           - pi-footer
           - pi-exit
+          - pi-auto-approve
         include:
           - package: pi-input-lock
             filter: '@j1nn0/pi-input-lock'
@@ -36,6 +37,12 @@ jobs:
           - package: pi-exit
             filter: '@j1nn0/pi-exit'
             path: packages/pi-exit
+            pi_ai_version: '1.0.0'
+            pi_coding_agent_version: '1.0.0'
+            pi_tui_version: '1.0.0'
+          - package: pi-auto-approve
+            filter: '@j1nn0/pi-auto-approve'
+            path: packages/pi-auto-approve
             pi_ai_version: '1.0.0'
             pi_coding_agent_version: '1.0.0'
             pi_tui_version: '1.0.0'

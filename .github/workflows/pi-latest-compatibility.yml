@@ -19,6 +19,7 @@ jobs:
           - pi-input-lock
           - pi-footer
           - pi-exit
+          - pi-auto-approve
         include:
           - package: pi-input-lock
             filter: '@j1nn0/pi-input-lock'
@@ -29,6 +30,9 @@ jobs:
           - package: pi-exit
             filter: '@j1nn0/pi-exit'
             path: packages/pi-exit
+          - package: pi-auto-approve
+            filter: '@j1nn0/pi-auto-approve'
+            path: packages/pi-auto-approve
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/setup@v3
